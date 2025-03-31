@@ -6,3 +6,4 @@
 - [Home](Home)
 - [torch tips](https://github.com/Shinichi0713/tic-tac-toe/wiki/torch-tips)
 - [AIモデルのbroadcastとは？](https://github.com/Shinichi0713/tic-tac-toe/wiki/AI%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AEbroadcast%E3%81%A8%E3%81%AF%EF%BC%9F)
+- [ネットワークパラメータのロード](https://github.com/Shinichi0713/tic-tac-toe/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%89)

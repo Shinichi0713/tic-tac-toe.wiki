@@ -70,3 +70,49 @@ export REQUESTS_CA_BUNDLE=/path/to/my_ca_bundle.pem
 ![image](https://github.com/user-attachments/assets/c108df6d-baa9-425d-8588-f96e414da7d6)
 
 
+Pythonでrequestsなどのライブラリで利用する**CAバンドル（cert-bundle）**を作成する場合、  
+**ファイル形式は「Base64（PEM形式）」**を使うのが一般的です。
+
+---
+
+## 理由
+
+- PythonのrequestsやOpenSSL、curlなど多くのツールは、**PEM形式（Base64でエンコードされたテキストファイル）**を標準でサポートしています。
+- PEM形式は人間が読めるテキストファイルで、  
+  `-----BEGIN CERTIFICATE-----` と `-----END CERTIFICATE-----` で囲まれたBase64エンコードの証明書です。
+- 一方、**DER形式はバイナリ形式**であり、多くのライブラリでそのままCAバンドルとして利用することはできません。
+
+---
+
+## まとめ
+
+- **PEM（Base64）形式が推奨**です。
+- 証明書ファイルは拡張子 `.pem` や `.crt` で保存します。
+- 1つのファイルに複数の証明書を連結してCAバンドルとします。
+
+---
+
+### 例
+
+```text
+-----BEGIN CERTIFICATE-----
+（Base64でエンコードされた証明書1）
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+（Base64でエンコードされた証明書2）
+-----END CERTIFICATE-----
+```
+
+---
+
+## 参考：DER→PEM変換方法
+
+もし証明書がDER形式（バイナリ）で配布されている場合は、OpenSSLでPEM形式に変換できます。
+
+```bash
+openssl x509 -in cert.der -inform DER -out cert.pem -outform PEM
+```
+
+---
+
+**結論：Pythonで使うCAバンドルは「PEM（Base64）」形式にしてください。**

@@ -65,5 +65,8 @@ export REQUESTS_CA_BUNDLE=/path/to/my_ca_bundle.pem
   将来のアップデートで上書きされるため、**別途ファイルを作る方が安全**です。
 
 ---
+## windowsの証明書を取得する
+ファイル名を指定して実行で"certmgr.msc"を指定→実行。  
+![image](https://github.com/user-attachments/assets/c108df6d-baa9-425d-8588-f96e414da7d6)
 
-ご不明点があれば、具体的な証明書ファイル名などを教えていただければ、さらに詳細な手順を案内できます！
+

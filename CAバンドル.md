@@ -1,0 +1,69 @@
+はい、Python（requestsなど）でHTTPS通信時にSSL証明書の検証を行う際、  
+**CAバンドル（ca_bundle）**は「信頼できる認証局（CA）の証明書をまとめたファイル」です。  
+独自のCA証明書や社内CAなどを使いたい場合は、適切なca_bundleを作成する必要があります。
+
+---
+
+## CAバンドル（ca_bundle）の作成手順
+
+### 1. 必要な証明書を集める
+
+- 信頼したいCA証明書（*.crt, *.pemなど）を用意します。
+  - 例: `mycompany_rootCA.crt`, `intermediateCA.crt` など
+
+### 2. 証明書を1つのファイルにまとめる
+
+- テキストエディタで各証明書を**順番に連結**します（ルートCA→中間CAの順）。
+- 例: `my_ca_bundle.pem`
+
+```bash
+cat mycompany_rootCA.crt intermediateCA.crt > my_ca_bundle.pem
+```
+または  
+各証明書をテキストエディタでコピペして1ファイルにまとめてもOKです。
+
+- ファイルの中身はこんな感じになります：
+
+```text
+-----BEGIN CERTIFICATE-----
+（ルートCA証明書の内容）
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+（中間CA証明書の内容）
+-----END CERTIFICATE-----
+```
+
+### 3. Pythonリクエストで利用する
+
+- requestsの`verify`引数にca_bundleファイルのパスを指定します。
+
+```python
+import requests
+
+response = requests.get(
+    'https://your-server.example.com',
+    verify='my_ca_bundle.pem'
+)
+print(response.text)
+```
+
+### 4. システム全体で利用したい場合
+
+- OSやPythonの設定でca_bundleを指定することも可能です（環境変数`REQUESTS_CA_BUNDLE`など）。
+
+```bash
+export REQUESTS_CA_BUNDLE=/path/to/my_ca_bundle.pem
+```
+
+---
+
+## 注意点
+
+- 証明書は**PEM形式**（-----BEGIN CERTIFICATE----- ...）である必要があります。
+- 証明書の順序は「ルートCA→中間CA→...」の順が推奨されます。
+- 既存の`certifi`パッケージのca_bundleに独自CAを追記しても良いですが、  
+  将来のアップデートで上書きされるため、**別途ファイルを作る方が安全**です。
+
+---
+
+ご不明点があれば、具体的な証明書ファイル名などを教えていただければ、さらに詳細な手順を案内できます！
